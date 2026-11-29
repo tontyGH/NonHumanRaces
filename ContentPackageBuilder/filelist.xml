@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0" encoding="UTF-8" ?>
 <ContentPackage name="%ModName%">
+  <Dependency identifier="flexibleappearancemenu" names="FlexibleAppearanceMenu" ids="3232154341" order="Above" isoptional="false"/>
   <PluginInfo file="%ModDir%/PluginInfo.xml" />
   <Species file="%ModDir%/Content/defaultspecies.xml" />
 </ContentPackage>
