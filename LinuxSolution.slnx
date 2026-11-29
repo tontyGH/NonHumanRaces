@@ -1,0 +1,11 @@
+﻿<Solution>
+  <Folder Name="/ClientProject/">
+    <Project Path="ClientProject/LinuxClient.csproj" />
+  </Folder>
+  <Folder Name="/ServerProject/">
+    <Project Path="ServerProject/LinuxServer.csproj" />
+  </Folder>
+  <Project Path="ContentPackageBuilder/ContentPackageBuilder.csproj" />
+  <Project Path="PluginToolbox/PluginToolbox.csproj" />
+  <Project Path="SharedProject/SharedProject.shproj" />
+</Solution>
