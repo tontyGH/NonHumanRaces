@@ -1,4 +1,5 @@
 ﻿using Barotrauma.Debugging;
+using Barotrauma.Plugins;
 using Microsoft.Xna.Framework;
 
 namespace NonHumanRaces;
@@ -31,10 +32,13 @@ internal sealed class DebugLogger {
     public Color WarningColor { get; internal set; } = Color.Yellow;
     public Color ErrorColor { get; internal set; } = Color.IndianRed;
 
+    // private static IDebugConsole debugConsole => PluginServiceProvider.GetService<IDebugConsole>();
+
     private DebugLogger(string prefix) {
         if(prefix == MASTER_LOG_PREFIX) {
             prefix = "";
         }
+        
 
         Prefix = $"[{$"{LOG_PREFIX} {prefix}".TrimEnd()}] [{PLATFORM_PREFIX}]";
     }

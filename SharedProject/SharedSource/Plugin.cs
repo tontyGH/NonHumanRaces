@@ -1,4 +1,5 @@
 ﻿using Barotrauma;
+using Barotrauma.Extensions;
 using Barotrauma.Plugins;
 using HarmonyLib;
 using Microsoft.Xna.Framework;
@@ -6,12 +7,13 @@ using Microsoft.Xna.Framework;
 namespace NonHumanRaces;
 
 public sealed partial class NHRPlugin : IBarotraumaPlugin {
-    private static readonly DebugLogger Logger = DebugLogger.Get(null!);
+    internal static readonly DebugLogger Logger = DebugLogger.Get(null!);
     private static IHarmonyProvider _harmonyProvider = null!;
     internal static IHarmonyProvider HarmonyProvider => _harmonyProvider ??= PluginServiceProvider.GetService<IHarmonyProvider>();
     internal static Harmony Harmony => HarmonyProvider.GetHarmony();
 
     public void Init() {
+        PluginServiceProvider.GetService<IContentFileRegistrar>().RegisterContentFile<SpeciesFile>();
         InitProjectSpecific();
 
         Logger.Warn("Plugin loaded");
@@ -26,6 +28,15 @@ public sealed partial class NHRPlugin : IBarotraumaPlugin {
     public void Dispose() { 
         DisposeProjectSpecific();
 
-        Logger.Warn("Plugin unloaded", Color.Red); 
+        HashSet<int> seen = [];
+        foreach(var (_, config) in ISpeciesConfig.Configs) {
+            if(seen.Contains(config.GetHashCode()))
+                continue;
+            seen.Add(config.GetHashCode());
+            config.Dispose();
+        }
+        ISpeciesConfig.Configs.Clear();
+
+        Logger.Warn("Plugin unloaded"); 
     }
 }
