@@ -8,6 +8,5 @@ public partial class NHRPlugin {
     }
 
     public partial void DisposeProjectSpecific() {
-        
     }
 }
