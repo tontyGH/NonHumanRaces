@@ -1,3 +1,3 @@
-﻿<Species identifier="Human">
-  <DisableDefaultAfflictions/>
-</Species>
+﻿<SpeciesGroup>
+  <Species identifier="Human"/>
+</SpeciesGroup>

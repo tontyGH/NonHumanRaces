@@ -1,4 +1,4 @@
-<Project>
+﻿<Project>
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -17,6 +17,13 @@
     <RootNamespace>$(ModName)</RootNamespace>
     <AssemblyName>$(ModName)$(BuildTarget)</AssemblyName>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="FlexibleAppearanceMenu.dll">
+      <HintPath>$(ModDeployDir)\FlexibleAppearanceMenu\$(PlatformName)\FlexibleAppearanceMenu.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
 
   <Target Name="CopyFiles" AfterTargets="Build">
     <ItemGroup>

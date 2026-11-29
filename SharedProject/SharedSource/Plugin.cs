@@ -28,6 +28,7 @@ public sealed partial class NHRPlugin : IBarotraumaPlugin {
     public void Dispose() { 
         DisposeProjectSpecific();
 
+        // dump our configs
         HashSet<int> seen = [];
         foreach(var (_, config) in ISpeciesConfig.Configs) {
             if(seen.Contains(config.GetHashCode()))
