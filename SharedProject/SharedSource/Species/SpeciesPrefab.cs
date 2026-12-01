@@ -1,5 +1,6 @@
 ﻿using Barotrauma;
 using Barotrauma.Plugins;
+using NonHumanRaces.Configuration;
 
 namespace NonHumanRaces;
 
@@ -9,7 +10,7 @@ public sealed class SpeciesPrefab : Prefab {
     public static readonly PrefabCollection<SpeciesPrefab> Prefabs;
 
     public static SpeciesPrefab DefaultSpeciesPrefab => Prefabs[CharacterPrefab.HumanSpeciesName];
-    public static Identifier DefaultSpeciesIdentifier => DefaultSpeciesPrefab.Identifier;
+    public static Identifier DefaultSpeciesName => DefaultSpeciesPrefab.Identifier;
     public static CharacterPrefab DefaultSpeciesCharacter => DefaultSpeciesPrefab.Character; 
 
     static SpeciesPrefab() {

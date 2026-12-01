@@ -3,6 +3,7 @@ using Barotrauma.Extensions;
 using Barotrauma.Plugins;
 using HarmonyLib;
 using Microsoft.Xna.Framework;
+using NonHumanRaces.Configuration;
 
 namespace NonHumanRaces;
 
@@ -37,6 +38,7 @@ public sealed partial class NHRPlugin : IBarotraumaPlugin {
             config.Dispose();
         }
         ISpeciesConfig.Configs.Clear();
+        SpeciesPrefab.DisplaySpecies.Clear();
 
         Logger.Warn("Plugin unloaded"); 
     }

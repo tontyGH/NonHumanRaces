@@ -5,6 +5,7 @@ using Barotrauma.Extensions;
 using HarmonyLib.Tools;
 using NonHumanRaces;
 
+namespace NonHumanRaces.Configuration;
 public interface ISpeciesConfig : IDisposable {
     internal static Dictionary<Identifier, ISpeciesConfig> Configs = [];
     static ISpeciesConfig() {
