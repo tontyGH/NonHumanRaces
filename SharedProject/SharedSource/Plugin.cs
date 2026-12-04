@@ -1,13 +1,19 @@
-﻿using Barotrauma;
+﻿using System.Runtime.CompilerServices;
+using Barotrauma;
 using Barotrauma.Extensions;
 using Barotrauma.Plugins;
 using HarmonyLib;
 using Microsoft.Xna.Framework;
 using NonHumanRaces.Configuration;
 
-namespace NonHumanRaces;
+[assembly: IgnoresAccessChecksTo("BarotraumaCore")]
+[assembly: IgnoresAccessChecksTo("Barotrauma")]
+[assembly: IgnoresAccessChecksTo("DedicatedServer")]
 
+namespace NonHumanRaces;
 public sealed partial class NHRPlugin : IBarotraumaPlugin {
+    internal const string NetworkingPatches = "Networking";
+
     internal static readonly DebugLogger Logger = DebugLogger.Get(null!);
     private static IHarmonyProvider _harmonyProvider = null!;
     internal static IHarmonyProvider HarmonyProvider => _harmonyProvider ??= PluginServiceProvider.GetService<IHarmonyProvider>();
@@ -15,6 +21,7 @@ public sealed partial class NHRPlugin : IBarotraumaPlugin {
 
     public void Init() {
         PluginServiceProvider.GetService<IContentFileRegistrar>().RegisterContentFile<SpeciesFile>();
+        Harmony.PatchAll();
         InitProjectSpecific();
 
         Logger.Warn("Plugin loaded");

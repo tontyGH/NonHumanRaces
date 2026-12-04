@@ -35,6 +35,7 @@ public sealed class SpeciesPrefab : Prefab {
 
     public readonly CharacterPrefab Character;
     public readonly RagdollParams RagdollParams;
+    public readonly bool IsHuman = true;
     public CharacterInfoPrefab CharacterInfo => Character.CharacterInfoPrefab;
 
     public SpeciesPrefab(ContentFile file, ContentXElement element) : base(file, element.GetAttributeIdentifier("identifier", Identifier.Empty)) {
@@ -61,4 +62,16 @@ public sealed class SpeciesPrefab : Prefab {
     }
 
     public override void Dispose() { }
+
+    /// <summary>
+    /// If the given identifier has been registered.
+    /// Does not necessarily mean that they are human.
+    /// </summary>
+    public static bool IsIdentifierRegistered(Identifier speciesName) {
+        return Prefabs.ContainsKey(speciesName);
+    }
+
+    public static bool IsIdentifierHuman(Identifier speciesName) {
+        return Prefabs.TryGet(speciesName, out var prefab) && prefab.IsHuman;
+    }
 }

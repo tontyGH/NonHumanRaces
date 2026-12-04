@@ -8,16 +8,8 @@ using FlexibleAppearanceMenu.Settings;
 namespace NonHumanRaces;
 
 public partial class NHRPlugin {
-    // I don't know why this happens, but for some reason I can't access the publicized fields here
-    // Maybe it's only publicized for shared code?
     private static FieldInfo appearanceMenuCharInfoField = 
         typeof(AppearanceMenu).GetField(nameof(AppearanceMenu.CharacterInfo), BindingFlags.Instance | BindingFlags.Public)!;
-
-    private static FieldInfo appearanceMenuParentComponentField = 
-        typeof(AppearanceMenu).GetField(nameof(AppearanceMenu.parentComponent), BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)!;
-
-    private static FieldInfo mainMenuCampaignUIField = 
-        typeof(MainMenuScreen).GetField(nameof(MainMenuScreen.campaignSetupUI), BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)!;
 
     public SettingsBundle bundle = null!;
 
@@ -42,7 +34,7 @@ public partial class NHRPlugin {
         bundle.Dispose();
         bundle = null!;
         if(Screen.Selected is MainMenuScreen mainMenu) {
-            ((SinglePlayerCampaignSetupUI)mainMenuCampaignUIField.GetValue(mainMenu)!).RandomizeCrew();
+            mainMenu.campaignSetupUI.RandomizeCrew();
         } 
     }
 
@@ -65,7 +57,7 @@ public partial class NHRPlugin {
     static void ReplaceInfoOfMenu(CharacterInfo info, AppearanceMenu instance) { 
         appearanceMenuCharInfoField.SetValue(instance, info);
         if(Screen.Selected is MainMenuScreen) {
-            var parent = (GUIComponent)appearanceMenuParentComponentField.GetValue(instance)!;
+            var parent = instance.parentComponent;
             var charLayout = (GUILayoutGroup)parent.Parent;
 
             var icon = charLayout.GetChild<GUICustomComponent>();
