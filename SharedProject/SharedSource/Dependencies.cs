@@ -36,7 +36,7 @@ public partial class NHRPlugin {
         if(!ContentPackageRetrievalService.IsDependencyPresent(identifier)) {
             return;
         }
-        // try {
+        try {
             var dependencyAssembly = AssemblyContext.LoadFromAssemblyPath(Path.Join(
                 Assembly.Location[..^Path.GetFileName(Assembly.Location).Length],
                 assemblyName
@@ -51,10 +51,10 @@ public partial class NHRPlugin {
                 dependency.Init(this, DebugLogger.Get($"{dependencyType.Namespace}"));
                 _dependencies.Add(dependency);
             }
-        // }
-        // catch(Exception e) {
-        //     DebugConsole.ThrowError($"Failed to mount {assemblyName}", e);
-        // }
+        }
+        catch(Exception e) {
+            DebugConsole.ThrowError($"Failed to mount {assemblyName}", e);
+        }
     }
 
     private Type[] SafeGetAssemblyTypes(Assembly assembly) {
