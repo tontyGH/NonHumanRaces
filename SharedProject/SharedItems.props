@@ -33,7 +33,7 @@
       <GameVersion>@(GameAssemblyIdentity->'%(Version)')</GameVersion>
     </PropertyGroup>
 
-    <Message Importance="High" Text="Detected Barotrauma version: $(GameVersion)" />
+    <Message Importance="High" Text="$(MSBuildProjectName) Detected Barotrauma version: $(GameVersion)" />
 
     <ItemGroup Label="BarotraumaMetadata">
       <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
