@@ -1,6 +1,7 @@
 ﻿<?xml version="1.0" encoding="UTF-8" ?>
 <ContentPackage name="%ModName%">
   <Dependency identifier="flexibleappearancemenu" names="FlexibleAppearanceMenu" ids="3232154341" order="Above" isoptional="false"/>
+  <Dependency identifier="luaforbarotrauma" names="LuaCsForBarotrauma" ids="2559634234" order="Above" isoptional="true"/>
   <PluginInfo file="%ModDir%/PluginInfo.xml" />
   <Species file="%ModDir%/Content/defaultspecies.xml" />
 </ContentPackage>

@@ -33,8 +33,8 @@ public sealed class SpeciesPrefab : Prefab {
         );
     }
 
-    public readonly CharacterPrefab Character;
-    public readonly RagdollParams RagdollParams;
+    public CharacterPrefab Character { get; private set; }
+    public RagdollParams RagdollParams { get; private set; }
     public readonly bool IsHuman = true;
     public CharacterInfoPrefab CharacterInfo => Character.CharacterInfoPrefab;
 
@@ -61,7 +61,10 @@ public sealed class SpeciesPrefab : Prefab {
         }
     }
 
-    public override void Dispose() { }
+    public override void Dispose() {
+        Character = null!;
+        RagdollParams = null!;
+    }
 
     /// <summary>
     /// If the given identifier has been registered.

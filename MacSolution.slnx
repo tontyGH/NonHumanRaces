@@ -5,6 +5,9 @@
   <Folder Name="/ServerProject/">
     <Project Path="ServerProject/MacServer.csproj" />
   </Folder>
+  <Folder Name="/LuaExtension/">
+    <Project Path="LuaExtension/MacLua.csproj" />
+  </Folder>
   <Project Path="ContentPackageBuilder/ContentPackageBuilder.csproj" />
   <Project Path="PluginToolbox/PluginToolbox.csproj" />
   <Project Path="SharedProject/SharedProject.shproj" />

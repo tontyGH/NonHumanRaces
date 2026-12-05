@@ -19,9 +19,13 @@ public sealed partial class NHRPlugin : IBarotraumaPlugin {
     internal static IHarmonyProvider HarmonyProvider => _harmonyProvider ??= PluginServiceProvider.GetService<IHarmonyProvider>();
     internal static Harmony Harmony => HarmonyProvider.GetHarmony();
 
+    private static IContentPackageRetrievalService? _contentPackageRetrievalService;
+    internal static IContentPackageRetrievalService ContentPackageRetrievalService => _contentPackageRetrievalService ??= PluginServiceProvider.GetService<IContentPackageRetrievalService>();
+
     public void Init() {
         PluginServiceProvider.GetService<IContentFileRegistrar>().RegisterContentFile<SpeciesFile>();
         Harmony.PatchAll();
+        MountDependencies();
         InitProjectSpecific();
 
         Logger.Warn("Plugin loaded");
@@ -35,6 +39,7 @@ public sealed partial class NHRPlugin : IBarotraumaPlugin {
     public partial void DisposeProjectSpecific();
     public void Dispose() { 
         DisposeProjectSpecific();
+        UnmountDependencies();
 
         // dump our configs
         HashSet<int> seen = [];

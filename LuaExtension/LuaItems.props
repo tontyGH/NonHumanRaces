@@ -1,0 +1,57 @@
+﻿
+<Project>
+  <PropertyGroup>
+    <ExtensionName>LuaExtension</ExtensionName>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(ParentProject)">
+        <ReferenceOutputAssembly>true</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+
+  <Import Project="..\BuildData.props" />
+  <!-- <Import Project="..\SharedProject\SharedProject.projitems" Label="Shared" /> -->
+  <Import Project="..\SharedProject\SharedItems.props" />
+
+  <PropertyGroup>
+    <LuaCsDependencyDirectory>$(ModDeployDir)\LuaCsForBarotrauma\$(PlatformName)\$(BuildTarget)</LuaCsDependencyDirectory>
+  </PropertyGroup>
+
+  <ItemGroup Label="Dependencies">
+    <Reference Include="LuaCsForBarotraumaPlugin$(BuildTarget).dll">
+      <HintPath>$(LuaCsDependencyDirectory)\LuaCsForBarotraumaPlugin$(BuildTarget).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MoonSharp.Interpreter.dll">
+      <HintPath>$(LuaCsDependencyDirectory)\MoonSharp.Interpreter.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="FluentResults.dll">
+      <HintPath>$(LuaCsDependencyDirectory)\FluentResults.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <RootNamespace>$(ExtensionName)</RootNamespace>
+    <AssemblyName>$(ExtensionName)</AssemblyName>
+  </PropertyGroup>
+
+  <Target Name="CopyFiles" AfterTargets="Build">
+    <Message Importance="High" Text="$(ParentName) building for $(BuildTarget)" />
+    <ItemGroup>
+      <FilesToCopy Include="$(TargetDir)$(TargetName).dll" />
+      <FilesToCopy Include="$(TargetDir)$(TargetName).deps.json" />
+      <FilesToCopy Include="$(TargetDir)$(TargetName).pdb" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(FilesToCopy)" DestinationFolder="$(ModDeployDir)\$(ModName)\$(PlatformName)\$(BuildTarget)" />
+  </Target>
+
+  <!-- <Import Project="..\CopyOtherFiles.props" /> -->
+</Project>

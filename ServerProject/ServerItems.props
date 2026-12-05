@@ -9,9 +9,10 @@
   </PropertyGroup>
 
   <Import Project="..\BuildData.props" />
-
   <Import Project="..\SharedProject\SharedProject.projitems" Label="Shared" />
   <Import Project="..\SharedProject\SharedItems.props" />
+  <Import Project="..\BuildExtensions.props" />
+
   <PropertyGroup>
     <RootNamespace>$(ModName)</RootNamespace>
     <AssemblyName>$(ModName)$(BuildTarget)</AssemblyName>

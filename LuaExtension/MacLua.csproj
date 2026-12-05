@@ -1,0 +1,8 @@
+﻿
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PlatformName>Mac</PlatformName>
+    <DefineConstants>$(DefineConstants);OSX</DefineConstants>
+  </PropertyGroup>
+  <Import Project="LuaItems.props" />
+</Project>

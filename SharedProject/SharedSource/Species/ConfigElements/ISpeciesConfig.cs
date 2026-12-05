@@ -43,7 +43,6 @@ public interface ISpeciesConfig : IDisposable {
     public string? DeprecatedReason => GetType().GetCustomAttribute<ObsoleteAttribute>()?.Message ;
 
     virtual void ApplyConfig(SpeciesPrefab prefab, ContentXElement element) { }
-    void IDisposable.Dispose() { GC.SuppressFinalize(this); }
 }
 
 /// <summary>
@@ -61,4 +60,6 @@ public sealed class DisableDefaultAffliction : ISpeciesConfig {
         var huskedIden = prefab.Character.ConfigElement.GetAttributeIdentifier("huskedspecies", prefab.Identifier.AppendIfMissing("husk"));
         SpeciesPrefab.Logger.Notice($"TODO {typeof(DisableDefaultAffliction)}");
     }
+
+    void IDisposable.Dispose() { }
 }

@@ -1,3 +1,4 @@
 {
-    "dotnet.defaultSolution": "WindowsSolution.slnx"
+    "dotnet.defaultSolution": "WindowsSolution.slnx",
+    "dotnet.build.useBuildX": false
 }

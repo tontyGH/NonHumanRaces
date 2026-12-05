@@ -3,7 +3,7 @@ using Barotrauma.Plugins;
 using Microsoft.Xna.Framework;
 
 namespace NonHumanRaces;
-internal sealed class DebugLogger {
+public sealed class DebugLogger {
     private const string LOG_PREFIX = "NHR";
     private const string MASTER_LOG_PREFIX = "__MASTERLOG__";
     private const string PLATFORM_PREFIX =
@@ -18,7 +18,7 @@ internal sealed class DebugLogger {
 
     static Dictionary<string, DebugLogger> _loggerCache = [];
 
-    public static DebugLogger Get(string prefix) {
+    internal static DebugLogger Get(string prefix) {
         if(!_loggerCache.TryGetValue(prefix ??= MASTER_LOG_PREFIX, out var retLog)) {
             retLog = new DebugLogger(prefix);
             _loggerCache.Add(prefix, retLog);
