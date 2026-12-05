@@ -6,17 +6,23 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
-  </PropertyGroup>
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
 
-  <ItemGroup>
-    <ProjectReference Include="$(ParentProject)">
-        <ReferenceOutputAssembly>true</ReferenceOutputAssembly>
-    </ProjectReference>
-  </ItemGroup>
+    <ExtensionOutputPath>$(Configuration)\$(PlatformName)\$(BuildTarget)</ExtensionOutputPath>
+    <OutputPath>bin\$(ExtensionOutputPath)</OutputPath>
+    <IntermediateOutputPath>obj\$(ExtensionOutputPath)</IntermediateOutputPath>
+  </PropertyGroup>
 
   <Import Project="..\BuildData.props" />
   <!-- <Import Project="..\SharedProject\SharedProject.projitems" Label="Shared" /> -->
   <Import Project="..\SharedProject\SharedItems.props" />
+
+  <ItemGroup>
+    <Reference Include="$(ParentName).dll">
+      <HintPath>$(ParentBin)\$(ParentName).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
 
   <PropertyGroup>
     <LuaCsDependencyDirectory>$(ModDeployDir)\LuaCsForBarotrauma\$(PlatformName)\$(BuildTarget)</LuaCsDependencyDirectory>
@@ -39,10 +45,10 @@
 
   <PropertyGroup>
     <RootNamespace>$(ExtensionName)</RootNamespace>
-    <AssemblyName>$(ExtensionName)</AssemblyName>
+    <AssemblyName>$(ExtensionName)$(BuildTarget)</AssemblyName>
   </PropertyGroup>
 
-  <Target Name="CopyFiles" AfterTargets="Build">
+  <Target Name="CopyExtensionFiles" AfterTargets="Build">
     <Message Importance="High" Text="$(ParentName) building for $(BuildTarget)" />
     <ItemGroup>
       <FilesToCopy Include="$(TargetDir)$(TargetName).dll" />

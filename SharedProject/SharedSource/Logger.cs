@@ -1,4 +1,6 @@
-﻿using Barotrauma.Debugging;
+﻿using Barotrauma;
+using Barotrauma.Debugging;
+using Barotrauma.Networking;
 using Barotrauma.Plugins;
 using Microsoft.Xna.Framework;
 
@@ -38,13 +40,29 @@ public sealed class DebugLogger {
         if(prefix == MASTER_LOG_PREFIX) {
             prefix = "";
         }
-        
 
         Prefix = $"[{$"{LOG_PREFIX} {prefix}".TrimEnd()}] [{PLATFORM_PREFIX}]";
     }
 
-    private void SendConsoleMessage(Color color, params object[] values) 
-        => DebugConsoleCore.NewMessage(string.Join(' ', [Prefix, ..values]), color);
+    private void SendConsoleMessage(Color color, params object[] values) {
+        var message = string.Join(' ', [..values]);
+        var fullMessage = string.Join(' ', Prefix, message);
+        DebugConsoleCore.NewMessage(fullMessage, color);
+
+        #if SERVER
+        if(GameMain.Server == null) {
+            return;
+        }
+        ChatMessage consoleMessage = ChatMessage.Create("", fullMessage, ChatMessageType.Console, null, textColor: color);
+        ChatMessage logMessage = ChatMessage.Create(Prefix, message, ChatMessageType.ServerLog, null, textColor: color);
+        foreach(var client in GameMain.Server.ConnectedClients) {
+            GameMain.Server.SendDirectChatMessage(consoleMessage, client);
+            if(GameMain.Server.ServerSettings.SaveServerLogs && client.HasPermission(ClientPermissions.ServerLog)) {
+                GameMain.Server.SendDirectChatMessage(logMessage, client);
+            }
+        }
+        #endif
+    } 
 
     public void Custom(Color color, params object[] values) {
         SendConsoleMessage(color, values);

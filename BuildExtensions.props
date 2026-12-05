@@ -1,13 +1,12 @@
 ﻿<Project>
   <Target Name="BuildExtension" AfterTargets="Build" Condition=" '$(BuildingExtensions)' != 'true' ">
+    <Message Importance="High" Text="Building LuaExtension For $(MSBuildProjectName)"/>
     <MSBuild Projects="$(MSBuildProjectDirectory)\..\LuaExtension\$(PlatformName)Lua.csproj"
         Targets="Build"
         Properties="Configuration=$(Configuration);
-                    ParentProject=$(MSBuildProjectFullPath);
                     BuildTarget=$(BuildTarget);
-                    ExportDir=$(TargetDir);
-                    ParentName=$(MSBuildProjectName);
-                    UsePublicizedAssemblies=$(UsePublicizedAssemblies);
+                    ParentBin=$(TargetDir);
+                    ParentName=$(TargetName);
                     BuildingExtensions=true;
                     BuildProjectReferences=false;
                     "
