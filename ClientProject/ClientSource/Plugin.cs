@@ -33,8 +33,9 @@ public partial class NHRPlugin {
     public partial void DisposeProjectSpecific() {
         bundle.Dispose();
         bundle = null!;
-        if(Screen.Selected is MainMenuScreen mainMenu) {
-            mainMenu.campaignSetupUI.RandomizeCrew();
+        // FIXME: this is a hardref source for FAM, not sure how to rectify this
+        if(Screen.Selected is MainMenuScreen mainMenu && mainMenu.campaignSetupUI is not null) {
+            mainMenu.CreateCampaignSetupUI();
         } 
     }
 
