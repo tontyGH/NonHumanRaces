@@ -39,8 +39,8 @@ public interface ISpeciesConfig : IDisposable {
 
     Identifier[] Identifiers { get; }
 
-    public bool Deprecated => Attribute.IsDefined(GetType(), typeof(ObsoleteAttribute));
-    public string? DeprecatedReason => GetType().GetCustomAttribute<ObsoleteAttribute>()?.Message ;
+    public sealed bool Deprecated => Attribute.IsDefined(GetType(), typeof(ObsoleteAttribute));
+    public sealed string? DeprecatedReason => GetType().GetCustomAttribute<ObsoleteAttribute>()?.Message ;
 
     virtual void ApplyConfig(SpeciesPrefab prefab, ContentXElement element) { }
 }
