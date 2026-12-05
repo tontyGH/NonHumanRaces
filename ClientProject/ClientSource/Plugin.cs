@@ -21,8 +21,8 @@ public partial class NHRPlugin {
             SpeciesPrefab.DisplaySpecies,
             isSelected: (prefab, info, instance, _) => info.SpeciesName == prefab.Identifier,
             onSelected: (prefab, info, instance, _) => {
-                // Singleplayer needs special handling to work
-                var newInfo = new CharacterInfo(prefab.Identifier, "", "", info.Job);
+                var name = GameMain.IsMultiplayer ? GameMain.Client.Name : "";
+                var newInfo = new CharacterInfo(prefab.Identifier, name: name, jobOrJobPrefab: info.Job);
                 ReplaceInfoOfMenu(newInfo, instance);
                 return true;
             },
@@ -100,7 +100,10 @@ public partial class NHRPlugin {
             charLayout.ForceLayoutRecalculation();
         }
         else {
-           GameMain.Client.CharacterInfo = info; 
+            GameMain.Client.CharacterInfo = info;
+            if(Screen.Selected is NetLobbyScreen netLobbyScreen) {
+                netLobbyScreen.UpdatePlayerFrame(GameMain.Client.CharacterInfo, netLobbyScreen.CharacterNameBox.Enabled);
+            }
         }
     }
 }

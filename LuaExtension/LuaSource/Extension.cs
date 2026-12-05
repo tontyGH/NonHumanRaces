@@ -68,7 +68,7 @@ public sealed class Extension : IDependency<NHRPlugin> {
             }
 
             SpeciesPrefab.Prefabs.Add(new SpeciesPrefab(character.ContentFile, new(character.ContentPackage, mockElement)), false);
-            DebugConsoleCore.NewMessage($"{speciesName} was registered using the legacy Lua interface. Mods should instead use species content files.", Color.Yellow);
+            Logger.Warn($"{speciesName} was registered using the legacy Lua interface. Mods should instead use species content files.");
 
             registered.Add(speciesName);
         }
