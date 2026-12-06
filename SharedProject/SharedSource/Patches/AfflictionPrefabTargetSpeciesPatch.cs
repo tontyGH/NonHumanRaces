@@ -22,7 +22,6 @@ internal static class AfflictionPrefabTargetSpeciesPatch {
     }
 
     static Identifier[] InjectSpecies(AfflictionPrefab instance, ref Identifier[] toInject) {
-        DebugLogger.Get(nameof(AfflictionPrefabTargetSpeciesPatch)).Notice($"Appending species into {instance.Identifier}");
         // TODO, this should not be using DisplaySpecies
         return [..toInject, ..SpeciesPrefab.DisplaySpecies.Select(prefab => prefab.Identifier)];
     }
