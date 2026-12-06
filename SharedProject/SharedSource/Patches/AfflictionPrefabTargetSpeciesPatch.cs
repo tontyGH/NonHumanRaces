@@ -9,20 +9,13 @@ namespace NonHumanRaces.Patches;
 [HarmonyPatch]
 internal static class AfflictionPrefabTargetSpeciesPatch {
     static MethodBase TargetMethod() => AccessTools.PropertyGetter(typeof(AfflictionPrefab), nameof(AfflictionPrefab.TargetSpecies));
-    static Dictionary<int, Identifier[]> prefabCodes = [];
 
+    // FIXME: Hacky solution to Lua mods getting dropped due to race conditions
+    // This needs to be cached in a way that allows Lua mods to inject themselves on-the-fly.
     static void Postfix(AfflictionPrefab __instance, ref Identifier[] __result) {
         if(__result.Contains(SpeciesPrefab.DefaultSpeciesName)) {
-            if(!prefabCodes.TryGetValue(__instance.GetHashCode(), out var speciesIdentifiers)) {
-                speciesIdentifiers = InjectSpecies(__instance, ref __result);
-                prefabCodes.Add(__instance.GetHashCode(), speciesIdentifiers);
-            }
-            __result = speciesIdentifiers;
+            // FIXME: DisplaySpecies is not the correct list for this
+            __result = [..__result, ..SpeciesPrefab.DisplaySpecies.Select(prefab => prefab.Identifier)];
         }
-    }
-
-    static Identifier[] InjectSpecies(AfflictionPrefab instance, ref Identifier[] toInject) {
-        // TODO, this should not be using DisplaySpecies
-        return [..toInject, ..SpeciesPrefab.DisplaySpecies.Select(prefab => prefab.Identifier)];
     }
 }
