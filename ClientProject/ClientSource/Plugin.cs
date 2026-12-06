@@ -90,12 +90,23 @@ public partial class NHRPlugin {
                     info.Rename(sender.Text);
                     sender.UserData = "user";
                 }
+
+                sender.Text = info.Name;
             };
             newName.OnEnterPressed += (sender, text) => {
                 sender.Deselect();
                 return false;
             };
 
+            instance.OnHeadSwitch = menu => {
+                if(newName.UserData is "random") {
+                    info.Name = info.GetRandomName(Rand.RandSync.Unsynced);
+                    newName.Text = info.Name;
+                    newName.UserData = "random";
+                }
+
+                SinglePlayerCampaignSetupUI.StealRandomizeButton(menu, charLayout.GetChild<GUIFrame>());
+            };
             instance.RecreateFrameContents();
             charLayout.ForceLayoutRecalculation();
         }
