@@ -54,10 +54,4 @@ internal static class GameServerUpdateCharacterInfoPatch {
 
         return codes;
     }
-
-    static void DoThing(IReadMessage message) {
-        Identifier speciesName = "".ToIdentifier();
-
-        speciesName = message.ReadIdentifier();
-    }
 }
