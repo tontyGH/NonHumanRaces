@@ -24,8 +24,9 @@
     </Reference>
   </ItemGroup>
 
+  <!-- TODO: Maybe I can replace this with the NuGet package? -->
   <PropertyGroup>
-    <LuaCsDependencyDirectory>$(ModDeployDir)\LuaCsForBarotrauma\$(PlatformName)\$(BuildTarget)</LuaCsDependencyDirectory>
+    <LuaCsDependencyDirectory>$(ModDeployDir)\LuaCsForBarotraumaPlugin\$(PlatformName)\$(BuildTarget)</LuaCsDependencyDirectory>
   </PropertyGroup>
 
   <ItemGroup Label="Dependencies">
