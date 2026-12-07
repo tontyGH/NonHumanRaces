@@ -1,6 +1,7 @@
 ﻿using Barotrauma;
 using Barotrauma.Plugins;
 using NonHumanRaces.Configuration;
+using NonHumanRaces.Patches;
 
 namespace NonHumanRaces;
 
@@ -57,8 +58,10 @@ public sealed class SpeciesPrefab : Prefab {
                 }
                 continue;
             }
-            Logger.Log($"Missing config handler for element {identifier}");
+            Logger.Warn($"Missing config handler for element {identifier}");
         }
+
+        AfflictionPrefabTargetSpeciesPatch.InjectIdentifier(Identifier);
     }
 
     public override void Dispose() {
