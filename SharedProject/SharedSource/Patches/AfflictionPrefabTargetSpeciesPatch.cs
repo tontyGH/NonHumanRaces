@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using Barotrauma;
 using Barotrauma.Extensions;
@@ -17,39 +18,52 @@ internal static class AfflictionPrefabTargetSpeciesPatch {
 
     [HarmonyPrefix]
     [HarmonyPatch(typeof(AfflictionPrefab), nameof(AfflictionPrefab.TargetSpecies), MethodType.Getter)]
-    [MethodImpl(MethodImplOptions.NoInlining)]
     static bool GetterPrefix(AfflictionPrefab __instance, ref Identifier[] __result) {
         if(ignored.Contains(__instance.GetHashCode())) {
             return true;
         }
 
-        var existingSet = prefabs.FirstOrNull((keyval) => keyval.Key.TryGetTarget(out var target) && target == __instance)?.Value;
+        var existingSet = GetPrefabCache(__instance);
         if(existingSet is null) {
-            var backingField = Traverse.Create(__instance).Field("<TargetSpecies>k__BackingField").GetValue<Identifier[]>();
-            if(!backingField.Contains(SpeciesPrefab.DefaultSpeciesName)) {
-                Logger.Notice($"Ignoring {__instance.Identifier}");
-                ignored.Add(__instance.GetHashCode());
+            if(!TryCreatePrefabCache(__instance, out existingSet)) {
                 return true;
             }
-            
-            Logger.Notice($"Initializing {__instance.Identifier}");
-            existingSet = [..backingField];
-            foreach(var species in SpeciesPrefab.Prefabs) {
-                // TODO disable optionally
-                existingSet.Add(species.Identifier);
-            }
-            prefabs.Add(new WeakReference<AfflictionPrefab>(__instance), existingSet);
+            Logger.Notice($"Initialized {__instance.Identifier}");
         }
 
         __result = [.. existingSet];
         return false;
     }
     
-    [HarmonyPrefix]
+    [HarmonyPostfix]
     [HarmonyPatch(typeof(AfflictionPrefab), nameof(AfflictionPrefab.TargetSpecies), MethodType.Setter)]
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    static bool SetterPrefix(AfflictionPrefab __instance, Identifier[] value) {
-        // TODO
+    static void SetterPostfix(AfflictionPrefab __instance, Identifier[] value) {
+        ignored.Remove(__instance.GetHashCode());
+
+        if(TryCreatePrefabCache(__instance, out _)) {
+            Logger.Notice($"Re-Initialized {__instance.Identifier}");
+        }
+    }
+
+    static HashSet<Identifier>? GetPrefabCache(AfflictionPrefab prefab) {
+       return prefabs.FirstOrNull((keyval) => keyval.Key.TryGetTarget(out var target) && target == prefab)?.Value; 
+    }
+
+    static bool TryCreatePrefabCache(AfflictionPrefab prefab, [NotNullWhen(true)] out HashSet<Identifier>? newSet) {
+        var backingField = Traverse.Create(prefab).Field("<TargetSpecies>k__BackingField").GetValue<Identifier[]>();
+        if(!backingField.Contains(SpeciesPrefab.DefaultSpeciesName)) {
+            Logger.Notice($"Ignoring {prefab.Identifier}");
+            ignored.Add(prefab.GetHashCode());
+            newSet = null;
+            return false;
+        }
+        
+        newSet = [..backingField];
+        foreach(var species in SpeciesPrefab.Prefabs) {
+            // TODO disable optionally
+            newSet.Add(species.Identifier);
+        }
+        prefabs.Add(new WeakReference<AfflictionPrefab>(prefab), newSet);
         return true;
     }
 
